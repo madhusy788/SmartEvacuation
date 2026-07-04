@@ -1,0 +1,127 @@
+:root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --danger: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --room-bg: #ffffff;
+            --text: #2d3436;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f0f2f5; color: var(--text); }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        header { text-align: center; margin-bottom: 30px; }
+        #status-bar { 
+            background: white; padding: 15px; border-radius: 8px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); font-weight: bold; font-size: 1.1rem;
+            border-left: 5px solid var(--accent); margin-top: 10px;
+        }
+
+        /* Floor Navigation Tabs */
+        .tabs { display: flex; justify-content: center; gap: 5px; margin-bottom: 0; overflow-x: auto; }
+        .tabs button { 
+            padding: 12px 25px; border: none; background: #dfe6e9; cursor: pointer; 
+            font-weight: bold; border-radius: 8px 8px 0 0; transition: 0.3s;
+        }
+        .tabs button.active { background: var(--primary); color: white; }
+
+        /* Main Map and Controls */
+        main { display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+
+        .map-area { 
+            background: white; border-radius: 0 0 15px 15px; padding: 25px; 
+            min-height: 450px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px;
+            align-content: start;
+        }
+
+        /* Room Element Styles */
+        .room { 
+            background: #f9f9f9; border: 2px solid #ecf0f1; padding: 20px; 
+            border-radius: 10px; text-align: center; cursor: pointer; 
+            position: relative; transition: all 0.3s ease; display: flex; 
+            flex-direction: column; align-items: center; justify-content: center;
+        }
+        .room:hover { background: #f1f2f6; border-color: var(--accent); }
+        .room.hazard { border-color: var(--danger); background: #fff5f5; animation: pulse 1.5s infinite; }
+        .room.path { border-color: var(--success); background: #f0fff4; font-weight: bold; box-shadow: 0 0 10px rgba(46, 204, 113, 0.3); }
+        .room.exit { border-style: dashed; border-width: 3px; color: var(--success); }
+
+        .symbol { font-size: 1.5rem; margin-bottom: 5px; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+
+        /* Sidebar Control Panel */
+        .sidebar { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); height: fit-content; }
+        .instruction-box { margin-bottom: 20px; }
+        .step-btn { 
+            width: 100%; padding: 15px; background: var(--success); color: white; 
+            border: none; border-radius: 8px; cursor: pointer; font-size: 1rem; 
+            font-weight: bold; margin-top: 10px; display: none;
+        }
+        .reset-btn { 
+            width: 100%; padding: 10px; background: #636e72; color: white; 
+            border: none; border-radius: 8px; cursor: pointer; margin-top: 20px;
+        }
+
+        .legend { font-size: 0.9rem; border-top: 1px solid #eee; padding-top: 15px; margin-top: 20px; }
+        .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            main { grid-template-columns: 1fr; }
+            .tabs button { padding: 10px 15px; font-size: 0.8rem; }
+        }
+        .dark-mode {
+    background: #1e272e;
+    color: #ecf0f1;
+}
+
+.dark-mode .map-area,
+.dark-mode .sidebar,
+.dark-mode #status-bar {
+    background: #2f3640;
+    color: white;
+}
+
+.dark-mode .room {
+    background: #3d3d3d;
+    border-color: #555;
+}
+.dark-toggle-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+.dark-toggle-btn:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+.dark-toggle-btn:active {
+    transform: scale(0.98);
+}
+.current-step {
+  background: #00ff88 !important;
+  color: black !important;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #00ff88;
+}
+
+.path-step {
+  background: #00bfff !important;
+  color: white !important;
+}
